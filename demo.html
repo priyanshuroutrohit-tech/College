@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite College - Best Engineering & Management College</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #333; }
+        
+        /* Navigation */
+        nav { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+              position: fixed; width: 100%; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        nav .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; 
+                        justify-content: space-between; align-items: center; height: 70px; }
+        nav .logo { color: white; font-size: 24px; font-weight: 700; text-decoration: none; }
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a { color: white; text-decoration: none; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: #ffd700; }
+        
+        /* Hero Section */
+        .hero { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23667eea" width="1200" height="600"/><text x="50%" y="50%" font-size="40" fill="white" text-anchor="middle" dy=".3em">Campus Background</text></svg>'); 
+                background-size: cover; height: 100vh; display: flex; align-items: center; 
+                text-align: center; color: white; }
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; animation: fadeInUp 1s ease; }
+        .hero p { font-size: 1.5rem; margin-bottom: 30px; animation: fadeInUp 1s ease 0.2s both; }
+        .cta-btn { background: linear-gradient(45deg, #ff6b6b, #ffd93d); color: white; 
+                   padding: 15px 40px; border: none; border-radius: 50px; font-size: 1.2rem; 
+                   font-weight: 600; text-decoration: none; display: inline-block; 
+                   margin: 0 10px; transition: transform 0.3s; animation: fadeInUp 1s ease 0.4s both; }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        
+        /* Sections */
+        .section { padding: 80px 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 60px; 
+                        color: #333; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; 
+                               left: 50%; transform: translateX(-50%); width: 80px; 
+                               height: 4px; background: linear-gradient(45deg, #667eea, #764ba2); }
+        
+        /* Features Grid */
+        .features { background: #f8f9ff; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+                        gap: 40px; }
+        .feature-card { background: white; padding: 40px 30px; border-radius: 20px; 
+                       text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.1); 
+                       transition: transform 0.3s; }
+        .feature-card:hover { transform: translateY(-10px); }
+        .feature-icon { font-size: 3rem; color: #667eea; margin-bottom: 20px; }
+        .feature-card h3 { font-size: 1.5rem; margin-bottom: 15px; color: #333; }
+        
+        /* Stats */
+        .stats { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+                     gap: 40px; text-align: center; }
+        .stat-number { font-size: 3rem; font-weight: 700; margin-bottom: 10px; }
+        
+        /* CTA Section */
+        .cta-section { background: linear-gradient(135deg, #ff6b6b, #ffd93d); color: white; 
+                      text-align: center; }
+        .cta-section h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        
+        /* Footer */
+        footer { background: #222; color: white; text-align: center; padding: 40px 0; }
+        .social-links { margin-top: 20px; }
+        .social-links a { color: white; font-size: 1.5rem; margin: 0 15px; transition: 0.3s; }
+        .social-links a:hover { color: #ffd700; }
+        
+        /* Animations */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } 
+                             to { opacity: 1; transform: translateY(0); } }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.2rem; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">🎓 Elite College</a>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#admissions">Admissions</a></li>
+                <li><a href="#placements">Placements</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Shaping Tomorrow's Leaders</h1>
+            <p>98% Placement | World-Class Faculty | State-of-the-Art Infrastructure</p>
+            <div>
+                <a href="#admissions" class="cta-btn">Apply Now</a>
+                <a href="#virtual-tour" class="cta-btn">Virtual Tour</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Elite College?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>98% Placement</h3>
+                    <p>Top companies recruit from our campus every year</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>World-Class Faculty</h3>
+                    <p>PhD from IITs/IIMs with 15+ years experience</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-building"></i></div>
+                    <h3>Modern Infrastructure</h3>
+                    <p>Smart classrooms, advanced labs, digital library</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats section">
+        <div class="container">
+            <div class="stats-grid">
+                <div>
+                    <div class="stat-number">98%</div>
+                    <div>Placement Rate</div>
+                </div>
+                <div>
+                    <div class="stat-number">5000+</div>
+                    <div>Alumni Network</div>
+                </div>
+                <div>
+                    <div class="stat-number">25+</div>
+                    <div>Years Excellence</div>
+                </div>
+                <div>
+                    <div class="stat-number">₹8 LPA</div>
+                    <div>Avg Package</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="section features">
+        <div class="container">
+            <h2 class="section-title">Top Programs</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" style="color: #4CAF50;"><i class="fas fa-laptop-code"></i></div>
+                    <h3>B.Tech Computer Science</h3>
+                    <p>4 Years | AI/ML Specialization | ₹1.2L/Year</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="color: #2196F3;"><i class="fas fa-briefcase"></i></div>
+                    <h3>MBA Management</h3>
+                    <p>2 Years | Industry Certifications | ₹1.5L/Year</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="color: #FF5722;"><i class="fas fa-user-md"></i></div>
+                    <h3>B.Sc Nursing</h3>
+                    <p>4 Years | Clinical Training | ₹80K/Year</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admissions CTA -->
+    <section id="admissions" class="cta-section section">
+        <div class="container">
+            <h2>🎯 Admissions Open 2025</h2>
+            <p class="section-title">Limited Seats | Scholarships Available | Apply Now!</p>
+            <a href="#" class="cta-btn" style="background: white; color: #ff6b6b; font-size: 1.3rem;">Apply Now - Free!</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <h3>Elite College</h3>
+            <p>Shaping Future Leaders | Excellence Guaranteed</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9rem;">© 2025 Elite College. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Chat -->
+    <a href="https://wa.me/919876543210?text=Hi!%20I%27m%20interested%20in%20admissions" 
+       class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp whatsapp-icon"></i>
+    </a>
+
+    <style>
+        .whatsapp-float { position: fixed; width: 60px; height: 60px; 
+                         bottom: 40px; right: 40px; background: #25d366; 
+                         color: white; border-radius: 50px; text-align: center; 
+                         font-size: 30px; box-shadow: 2px 2px 3px #999; 
+                         z-index: 100; animation: bounce 2s infinite; }
+        .whatsapp-icon { margin-top: 16px; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+                           40% { transform: translateY(-10px); }
+                           60% { transform: translateY(-5px); } }
+    </style>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.querySelector('nav').style.background = 
+                window.scrollY > 100 ? 'rgba(102, 126, 234, 0.95)' : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        });
+    </script>
+</body>
+</html>
