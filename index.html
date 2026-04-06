@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Laksha Institute of Technology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ink: #0c0c14;
+      --cream: #f9f7f2;
+      --gold: #c9a84c;
+      --gold-light: #f0d98a;
+      --violet: #3b2d7e;
+      --violet-light: #6c5ec7;
+      --slate: #3d3d4e;
+      --muted: #8a8a9a;
+      --card-bg: #ffffff;
+      --border: rgba(0,0,0,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .logo-text {
+      font-family: 'Syne', sans-serif;
+    }
+
+    /* ─── SCROLL PROGRESS ─── */
+    #progress-bar {
+      position: fixed; top: 0; left: 0;
+      height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--violet), var(--gold));
+      z-index: 2000;
+      transition: width 0.1s linear;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 3px; width: 100%; z-index: 1000;
+      background: rgba(249,247,242,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1300px; margin: 0 auto;
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+    .logo-text {
+      font-size: 1.4rem; font-weight: 800;
+      color: var(--violet);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .logo-text span { color: var(--gold); }
+    .nav-links {
+      list-style: none; display: flex; gap: 36px; align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.88rem; font-weight: 500;
+      color: var(--slate); text-decoration: none;
+      letter-spacing: 0.2px; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--violet); }
+    .nav-cta {
+      background: var(--violet) !important;
+      color: #fff !important;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--violet-light) !important; }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--ink); border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      max-width: 1300px; margin: 0 auto;
+      padding: 140px 5% 100px;
+    }
+    .hero-label {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 6px 14px; border-radius: 4px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      color: var(--ink);
+      letter-spacing: -1.5px;
+      margin-bottom: 22px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--violet);
+    }
+    .hero-desc {
+      font-size: 1.05rem; font-weight: 300;
+      color: var(--slate); line-height: 1.8;
+      max-width: 520px; margin-bottom: 40px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--violet);
+      color: #fff;
+      padding: 14px 32px;
+      border: none; border-radius: 7px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--violet-light); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      padding: 14px 32px;
+      border: 1.5px solid rgba(0,0,0,0.2);
+      border-radius: 7px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; transition: all 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--violet); color: var(--violet); }
+
+    .hero-stats {
+      display: flex; gap: 40px;
+      margin-top: 48px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-item .num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem; font-weight: 800;
+      color: var(--violet);
+    }
+    .stat-item .lbl {
+      font-size: 0.8rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+    .hero-img-wrap {
+      position: relative; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 40px 80px rgba(59,45,126,0.18);
+    }
+    .hero-img-wrap img {
+      width: 100%; height: 480px;
+      object-fit: cover; display: block;
+    }
+    .hero-badge {
+      position: absolute; bottom: 28px; left: -20px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.14);
+      display: flex; align-items: center; gap: 12px;
+      min-width: 210px;
+      animation: float 4s ease-in-out infinite;
+    }
+    .hero-badge .badge-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--violet), var(--violet-light));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.2rem;
+    }
+    .hero-badge .badge-text .t1 { font-weight: 700; font-size: 0.95rem; color: var(--ink); }
+    .hero-badge .badge-text .t2 { font-size: 0.78rem; color: var(--muted); }
+
+    .hero-badge2 {
+      position: absolute; top: 24px; right: -20px;
+      background: var(--violet);
+      border-radius: 14px;
+      padding: 16px 22px;
+      box-shadow: 0 12px 36px rgba(59,45,126,0.3);
+      color: #fff;
+      animation: float 4s ease-in-out infinite 1.5s;
+    }
+    .hero-badge2 .b2-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; }
+    .hero-badge2 .b2-lbl { font-size: 0.75rem; opacity: 0.75; margin-top: 2px; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-section {
+      background: var(--violet);
+      padding: 18px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 60px;
+      animation: marquee 22s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      flex-shrink: 0;
+    }
+    .marquee-dot { color: var(--gold); }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION COMMON ─── */
+    section.sec {
+      padding: 110px 0;
+    }
+    .wrapper {
+      max-width: 1300px; margin: 0 auto; padding: 0 5%;
+    }
+    .sec-tag {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .sec-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -1px;
+      color: var(--ink); margin-bottom: 16px;
+      line-height: 1.15;
+    }
+    .sec-sub {
+      font-size: 1rem; font-weight: 300;
+      color: var(--slate); max-width: 560px;
+      line-height: 1.8;
+    }
+
+    /* ─── WHY SECTION ─── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-top: 64px;
+    }
+    .why-img {
+      border-radius: 18px; overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.12);
+      position: relative;
+    }
+    .why-img img { width: 100%; height: 520px; object-fit: cover; display: block; }
+    .accred-strip {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(12,12,20,0.85);
+      backdrop-filter: blur(10px);
+      padding: 20px 24px;
+      display: flex; gap: 28px; align-items: center;
+    }
+    .accred-item { text-align: center; }
+    .accred-item .at { color: #fff; font-weight: 600; font-size: 0.9rem; }
+    .accred-item .as { color: rgba(255,255,255,0.5); font-size: 0.72rem; margin-top: 2px; }
+    .divider-v { width: 1px; background: rgba(255,255,255,0.15); align-self: stretch; }
+
+    .why-features { display: flex; flex-direction: column; gap: 28px; }
+    .why-feat {
+      display: flex; gap: 20px; align-items: flex-start;
+      padding: 26px 28px;
+      background: var(--card-bg);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    .why-feat:hover {
+      border-color: var(--violet-light);
+      box-shadow: 0 8px 32px rgba(59,45,126,0.1);
+      transform: translateX(6px);
+    }
+    .feat-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--violet), var(--violet-light));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.1rem;
+    }
+    .why-feat h4 {
+      font-size: 1rem; font-weight: 700;
+      color: var(--ink); margin-bottom: 6px;
+    }
+    .why-feat p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ─── COURSES ─── */
+    .courses-sec { background: var(--ink); }
+    .courses-sec .sec-title { color: #fff; }
+    .courses-sec .sec-sub { color: rgba(255,255,255,0.55); }
+    .courses-sec .sec-tag { color: var(--gold); }
+    .sec-header-row {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 56px; gap: 20px; flex-wrap: wrap;
+    }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .course-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: all 0.3s;
+      position: relative;
+    }
+    .course-card:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: var(--gold);
+      transform: translateY(-8px);
+    }
+    .course-card.featured {
+      border-color: var(--gold);
+      background: linear-gradient(160deg, rgba(201,168,76,0.1), rgba(59,45,126,0.2));
+    }
+    .course-pill {
+      position: absolute; top: 20px; right: 20px;
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 20px;
+    }
+    .pill-hot { background: var(--gold); color: #1a1100; }
+    .pill-new { background: #3dffa0; color: #012916; }
+    .course-body { padding: 36px 30px; }
+    .course-icon {
+      width: 60px; height: 60px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 20px;
+    }
+    .ci-violet { background: rgba(108,94,199,0.2); color: var(--violet-light); }
+    .ci-gold { background: rgba(201,168,76,0.15); color: var(--gold); }
+    .ci-teal { background: rgba(29,210,180,0.15); color: #1dd2b4; }
+    .course-body h3 { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .course-body p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 24px; }
+    .course-meta {
+      display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px;
+    }
+    .meta-tag {
+      font-size: 0.75rem; padding: 5px 12px; border-radius: 5px;
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.6);
+    }
+    .course-apply {
+      display: block; width: 100%; text-align: center;
+      padding: 13px; border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600; font-size: 0.9rem;
+      cursor: pointer; border: none;
+      background: var(--violet);
+      color: #fff; transition: background 0.2s;
+    }
+    .course-apply:hover { background: var(--violet-light); }
+    .course-card.featured .course-apply { background: var(--gold); color: #1a1100; }
+    .course-card.featured .course-apply:hover { background: var(--gold-light); }
+
+    /* ─── NUMBERS ─── */
+    .numbers-sec { background: var(--card-bg); }
+    .numbers-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2px; margin-top: 64px;
+      border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+    }
+    .num-cell {
+      padding: 48px 36px; text-align: center;
+      background: var(--card-bg);
+      border-right: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .num-cell:last-child { border-right: none; }
+    .num-cell:hover { background: #f5f3ff; }
+    .num-cell .big {
+      font-family: 'Syne', sans-serif;
+      font-size: 3.2rem; font-weight: 800;
+      color: var(--violet); letter-spacing: -2px;
+    }
+    .num-cell .big sup { font-size: 1.5rem; letter-spacing: 0; }
+    .num-cell .desc { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+
+    /* ─── PLACEMENTS ─── */
+    .place-sec { background: linear-gradient(135deg, #faf9ff, #f0eeff); }
+    .place-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; flex-wrap: wrap; gap: 20px; }
+    .company-logos {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px;
+    }
+    .company-logo {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.95rem;
+      color: var(--slate);
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+    }
+    .company-logo:hover {
+      border-color: var(--violet-light);
+      color: var(--violet);
+      transform: scale(1.04);
+    }
+    .testimonial-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 40px;
+    }
+    .testi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px 28px;
+      transition: all 0.3s;
+    }
+    .testi-card:hover {
+      box-shadow: 0 16px 48px rgba(59,45,126,0.1);
+      border-color: var(--violet-light);
+    }
+    .testi-quote { font-size: 2.5rem; color: var(--gold); line-height: 1; margin-bottom: 16px; }
+    .testi-text { font-size: 0.9rem; color: var(--slate); line-height: 1.8; margin-bottom: 24px; }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem;
+      color: #fff;
+    }
+    .av1 { background: linear-gradient(135deg, #3b2d7e, #6c5ec7); }
+    .av2 { background: linear-gradient(135deg, #c9a84c, #f0d98a); color: #1a1100; }
+    .av3 { background: linear-gradient(135deg, #1dd2b4, #0a8f7d); }
+    .testi-info .name { font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+    .testi-info .role { font-size: 0.78rem; color: var(--muted); }
+
+    /* ─── ADMISSIONS ─── */
+    .admit-sec { background: var(--ink); overflow: hidden; position: relative; }
+    .admit-sec::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,45,126,0.5) 0%, transparent 70%);
+    }
+    .admit-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center; position: relative;
+    }
+    .admit-content .sec-title { color: #fff; }
+    .admit-content .sec-sub { color: rgba(255,255,255,0.55); margin-bottom: 40px; }
+    .steps { display: flex; flex-direction: column; gap: 24px; }
+    .step {
+      display: flex; gap: 18px; align-items: flex-start;
+    }
+    .step-num {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 0.9rem;
+      color: var(--gold);
+    }
+    .step-txt .st { font-weight: 600; color: #fff; font-size: 0.95rem; }
+    .step-txt .sd { font-size: 0.83rem; color: rgba(255,255,255,0.45); margin-top: 3px; }
+
+    .admit-form-wrap {
+      background: var(--card-bg);
+      border-radius: 22px; padding: 44px 40px;
+    }
+    .admit-form-wrap h3 {
+      font-size: 1.4rem; font-weight: 800;
+      color: var(--ink); margin-bottom: 6px;
+    }
+    .admit-form-wrap .form-sub {
+      font-size: 0.88rem; color: var(--muted); margin-bottom: 32px;
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: var(--slate); margin-bottom: 7px;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #fff;
+      transition: border 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus { border-color: var(--violet); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .submit-btn {
+      width: 100%; padding: 15px;
+      background: var(--violet); color: #fff;
+      border: none; border-radius: 9px;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s;
+      margin-top: 8px; letter-spacing: 0.3px;
+    }
+    .submit-btn:hover { background: var(--violet-light); transform: translateY(-2px); }
+    .form-note { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 14px; }
+
+    /* ─── CONTACT STRIP ─── */
+    .contact-strip {
+      background: var(--gold);
+      padding: 60px 0;
+    }
+    .contact-strip-inner {
+      max-width: 1300px; margin: 0 auto; padding: 0 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 30px;
+    }
+    .contact-strip h2 {
+      font-size: 1.8rem; font-weight: 800;
+      color: var(--ink); letter-spacing: -0.5px;
+    }
+    .contact-strip p { font-size: 0.92rem; color: rgba(12,12,20,0.65); margin-top: 4px; }
+    .contact-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .ca-btn {
+      padding: 13px 28px; border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 9px;
+    }
+    .ca-dark { background: var(--ink); color: #fff; border: none; }
+    .ca-dark:hover { background: #1e1e2e; }
+    .ca-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+    .ca-outline:hover { background: rgba(0,0,0,0.06); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #080810;
+      padding: 80px 0 36px;
+      color: rgba(255,255,255,0.55);
+    }
+    .footer-inner {
+      max-width: 1300px; margin: 0 auto; padding: 0 5%;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px;
+    }
+    .footer-brand .logo-text { font-size: 1.3rem; display: block; margin-bottom: 14px; color: #fff; }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.8; max-width: 280px; }
+    .footer-col h5 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.55); text-decoration: none;
+      font-size: 0.88rem; transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: #fff; }
+    .footer-bottom {
+      max-width: 1300px; margin: 52px auto 0; padding: 28px 5% 0;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.82rem; }
+    .social-icons { display: flex; gap: 14px; }
+    .soc {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.55); font-size: 0.85rem;
+      transition: all 0.2s; text-decoration: none;
+    }
+    .soc:hover { background: var(--violet); color: #fff; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; text-align: center; gap: 50px; padding-top: 120px; }
+      .hero-desc { margin: 0 auto 40px; }
+      .hero-actions { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { display: none; }
+      .why-grid { grid-template-columns: 1fr; }
+      .courses-grid { grid-template-columns: 1fr 1fr; }
+      .numbers-grid { grid-template-columns: repeat(2,1fr); }
+      .num-cell:nth-child(2) { border-right: none; }
+      .num-cell:nth-child(3) { border-top: 1px solid var(--border); }
+      .company-logos { grid-template-columns: repeat(3,1fr); }
+      .testimonial-row { grid-template-columns: 1fr; }
+      .admit-inner { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .courses-grid { grid-template-columns: 1fr; }
+      .company-logos { grid-template-columns: repeat(2,1fr); }
+      .numbers-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .sec-header-row { flex-direction: column; align-items: flex-start; }
+      .contact-strip-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="logo-text">LAKSHYA<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#placements">Placements</a></li>
+      <li><a href="#admissions">Admissions</a></li>
+      <li><a href="#admissions" class="nav-cta">Apply Now</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-text" data-reveal>
+    <div class="hero-label">Odisha's Top Engineering Institute · Est. 1999</div>
+    <h1>Shape the<br><em>Future</em> of<br>Technology</h1>
+    <p class="hero-desc">Join Lakshya Institute of Technology — where cutting-edge curriculum, IIT-trained faculty, and a 98% placement record converge to launch exceptional engineers.</p>
+    <div class="hero-actions">
+      <a href="#admissions" class="btn-primary">Apply for 2026–27 &rarr;</a>
+      <a href="https://wa.me/918144933406" class="btn-outline" target="_blank"><i class="fab fa-whatsapp"></i> Chat with Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="num">98<sup>%</sup></div><div class="lbl">Placement Rate</div></div>
+      <div class="stat-item"><div class="num">₹12L</div><div class="lbl">Highest Package</div></div>
+      <div class="stat-item"><div class="num">500+</div><div class="lbl">Hiring Partners</div></div>
+    </div>
+  </div>
+  <div class="hero-visual" data-reveal>
+    <div class="hero-img-wrap">
+      <img src="campus.jpg" alt="Campus" />
+    </div>
+    <div class="hero-badge">
+      <div class="badge-icon"><i class="fas fa-trophy"></i></div>
+      <div class="badge-text">
+        <div class="t1">NAAC A+ Accredited</div>
+        <div class="t2">Ministry of Education Approved</div>
+      </div>
+    </div>
+    <div class="hero-badge2">
+      <div class="b2-num">25+</div>
+      <div class="b2-lbl">Years of Excellence</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ABOUT / WHY -->
+<section id="about" class="sec">
+  <div class="wrapper">
+    <div class="why-grid">
+      <div class="why-img" data-reveal>
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80" alt="Students learning"/>
+        <div class="accred-strip">
+          <div class="accred-item"><div class="at">NAAC A+</div><div class="as">Grade</div></div>
+          <div class="divider-v"></div>
+          <div class="accred-item"><div class="at">NBA</div><div class="as">Accredited</div></div>
+          <div class="divider-v"></div>
+          <div class="accred-item"><div class="at">NIRF Top 50</div><div class="as">Ranking</div></div>
+          <div class="divider-v"></div>
+          <div class="accred-item"><div class="at">ISO 9001</div><div class="as">Certified</div></div>
+        </div>
+      </div>
+      <div data-reveal>
+        <div class="sec-tag">Why Choose Us</div>
+        <h2 class="sec-title">Built for the Engineers of Tomorrow</h2>
+        <p class="sec-sub" style="margin-bottom: 40px;">We go beyond textbooks — our ecosystem of labs, mentors, and industry partners ensures every student graduates career-ready.</p>
+        <div class="why-features">
+          <div class="why-feat">
+            <div class="feat-icon"><i class="fas fa-brain"></i></div>
+            <div>
+              <h4>AI-Powered Smart Labs</h4>
+              <p>State-of-the-art labs with VR simulation, robotics kits, and real-time AI project toolkits integrated into daily coursework.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="feat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+            <div>
+              <h4>IIT & IIM Trained Faculty</h4>
+              <p>Over 80% of our professors hold PhDs from premier institutes with 15+ years of industry experience.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="feat-icon"><i class="fas fa-handshake"></i></div>
+            <div>
+              <h4>Industry-First Curriculum</h4>
+              <p>Curriculum co-designed with Google, TCS, Infosys & Wipro. Live projects and internships from Semester 3 onwards.</p>
+            </div>
+          </div>
+          <div class="why-feat">
+            <div class="feat-icon"><i class="fas fa-shield-alt"></i></div>
+            <div>
+              <h4>Placement Guarantee</h4>
+              <p>Our dedicated Career Development Cell ensures every eligible student receives at least one job offer before graduation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="sec courses-sec">
+  <div class="wrapper">
+    <div class="sec-header-row">
+      <div>
+        <div class="sec-tag">Programs</div>
+        <h2 class="sec-title" style="color:#fff;">Future-Ready Degrees</h2>
+        <p class="sec-sub">Industry-aligned programs built to make you job-ready from day one.</p>
+      </div>
+      <a href="#admissions" class="btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.3); flex-shrink:0;">View All Programs &rarr;</a>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card featured">
+        <div class="course-pill pill-hot">Most Popular</div>
+        <div class="course-body">
+          <div class="course-icon ci-violet"><i class="fas fa-laptop-code"></i></div>
+          <h3>B.Tech CSE (AI / ML)</h3>
+          <p>Deep-dive into machine learning, neural networks, NLP and MLOps with hands-on capstone projects from Semester 5.</p>
+          <div class="course-meta">
+            <span class="meta-tag">4 Years</span>
+            <span class="meta-tag">₹1.5L / Year</span>
+            <span class="meta-tag">100% Placement</span>
+          </div>
+          <button class="course-apply" onclick="document.getElementById('admissions').scrollIntoView({behavior:'smooth'})">Apply Now →</button>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-pill pill-new">New 2025</div>
+        <div class="course-body">
+          <div class="course-icon ci-teal"><i class="fas fa-microchip"></i></div>
+          <h3>BSC.ITM (INFORMATHION TECHNOLOGY MANAGEMENT)</h3>
+          <p>Merge software intelligence with hardware engineering. Build autonomous systems, drones, and smart manufacturing bots.</p>
+          <div class="course-meta">
+            <span class="meta-tag">4 Years</span>
+            <span class="meta-tag">₹1.4L / Year</span>
+            <span class="meta-tag">Avg ₹8 LPA</span>
+          </div>
+          <button class="course-apply" onclick="document.getElementById('admissions').scrollIntoView({behavior:'smooth'})">Apply Now →</button>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-body">
+          <div class="course-icon ci-gold"><i class="fas fa-briefcase"></i></div>
+          <h3>BCA</h3>
+          <p>Lead digital transformation initiatives. Specializations in data analytics, e-commerce, and tech startup management.</p>
+          <div class="course-meta">
+            <span class="meta-tag">2 Years</span>
+            <span class="meta-tag">₹2L / Year</span>
+            <span class="meta-tag">Avg ₹8 LPA</span>
+          </div>
+          <button class="course-apply" onclick="document.getElementById('admissions').scrollIntoView({behavior:'smooth'})">Apply Now →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="sec numbers-sec">
+  <div class="wrapper">
+    <div style="text-align:center;">
+      <div class="sec-tag" style="text-align:center;">By the Numbers</div>
+      <h2 class="sec-title" style="text-align:center;">Our Impact in Numbers</h2>
+    </div>
+    <div class="numbers-grid">
+      <div class="num-cell"><div class="big">98<sup>%</sup></div><div class="desc">Placement Rate<br>in 2024 batch</div></div>
+      <div class="num-cell"><div class="big">₹12L</div><div class="desc">Highest Annual<br>Package Offered</div></div>
+      <div class="num-cell"><div class="big">500<sup>+</sup></div><div class="desc">Recruiting<br>Companies</div></div>
+      <div class="num-cell"><div class="big">5K<sup>+</sup></div><div class="desc">Alumni Working<br>Worldwide</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLACEMENTS -->
+<section id="placements" class="sec place-sec">
+  <div class="wrapper">
+    <div class="place-header">
+      <div>
+        <div class="sec-tag">Placements</div>
+        <h2 class="sec-title">Our Students Work At</h2>
+      </div>
+      <p style="color:var(--muted); max-width:340px; font-size:0.9rem; line-height:1.7;">500+ top companies visit our campus annually for recruitment. Average package: ₹6.8 LPA.</p>
+    </div>
+    <div class="company-logos">
+      <div class="company-logo">Google</div>
+      <div class="company-logo">Microsoft</div>
+      <div class="company-logo">TCS</div>
+      <div class="company-logo">Infosys</div>
+      <div class="company-logo">Wipro</div>
+      <div class="company-logo">Amazon</div>
+      <div class="company-logo">Cognizant</div>
+      <div class="company-logo">HCL Tech</div>
+      <div class="company-logo">Accenture</div>
+      <div class="company-logo">IBM</div>
+    </div>
+    <div class="testimonial-row">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Lakshya gave me not just a degree but a complete career launchpad. The mentorship and live projects made all the difference in landing my Google offer.</p>
+        <div class="testi-author">
+          <div class="avatar av1">RK</div>
+          <div class="testi-info">
+            <div class="name">Rahul Kumar</div>
+            <div class="role">SDE-2, Google · CSE 2023</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">The AI lab facilities and the industry exposure through internships from semester 3 set Lakshya apart from every other college I was considering.</p>
+        <div class="testi-author">
+          <div class="avatar av2">PS</div>
+          <div class="testi-info">
+            <div class="name">Priya Sharma</div>
+            <div class="role">ML Engineer, Microsoft · AI&R 2023</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">From the placement cell to the faculty office, everyone was invested in my success. Joined TCS with the highest package in my department.</p>
+        <div class="testi-author">
+          <div class="avatar av3">AM</div>
+          <div class="testi-info">
+            <div class="name">Anjali Mishra</div>
+            <div class="role">Business Analyst, TCS · MBA 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section id="admissions" class="sec admit-sec">
+  <div class="wrapper">
+    <div class="admit-inner">
+      <div class="admit-content" data-reveal>
+        <div class="sec-tag">Admissions 2025–26</div>
+        <h2 class="sec-title">Your Journey Starts Here</h2>
+        <p class="sec-sub">Limited seats available. Apply now to secure your spot in India's fastest-growing engineering powerhouse.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">01</div>
+            <div class="step-txt">
+              <div class="st">Fill the Application Form</div>
+              <div class="sd">Takes less than 5 minutes. Completely free.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div class="step-txt">
+              <div class="st">Appear for Entrance Test</div>
+              <div class="sd">Online test or JEE / OJEE score accepted.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div class="step-txt">
+              <div class="st">Counselling & Seat Allotment</div>
+              <div class="sd">Personal counselling session with our team.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div class="step-txt">
+              <div class="st">Fee Payment & Enrollment</div>
+              <div class="sd">Flexible fee plans and scholarship options available.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="admit-form-wrap" data-reveal>
+        <h3>Free Application Form</h3>
+        <p class="form-sub">Get a callback from our admissions counsellor within 24 hours.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="First Name" / required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Last Name" / required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" / required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 xxxxx xxxxx" / required>
+        </div>
+        <div class="form-group">
+          <label>Program of Interest</label>
+          <select>
+            <option>Select a program…</option>
+            <option>B.Tech (AI / ML)</option>
+            <option>BCA </option>
+            <option>Digital Business</option>
+            <option>BSc ITM </option>
+            <option>B.Tech Mechanical Engineering</option>
+            <option>BSc CS </option>
+            <option>BSc DS</option>
+            <option>Electronics & Communication</option>
+          </select>
+        </div>
+        <button class="submit-btn" onclick="handleFormSubmit()">Submit Application →</button>
+        <p class="form-note">🔒 Your information is secure and never shared with third parties.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip">
+  <div class="contact-strip-inner">
+    <div>
+      <h2>Still have questions?</h2>
+      <p>Our counsellors are available Mon–Sat, 9 AM to 6 PM.</p>
+    </div>
+    <div class="contact-actions">
+      <a href="tel:+918144933406" class="ca-btn ca-dark"><i class="fas fa-phone"></i> +91 8144933406</a>
+      <a href="https://wa.me/918144933406" class="ca-btn ca-outline" target="_blank"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-text">LAKSHA<span style="color:var(--gold);">.</span></span>
+      <p>Laksha Institute of Technology, Bhubaneswar, Odisha. Shaping the next generation of global engineers since 1999.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Programs</h5>
+      <ul>
+        <li><a href="#">B.Tech CSE (AI/ML)</a></li>
+        <li><a href="#">B.Tech AI & Robotics</a></li>
+        <li><a href="#">MBA Digital Business</a></li>
+        <li><a href="#">B.Tech ECE</a></li>
+        <li><a href="#">M.Tech Programs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Institute</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Faculty</a></li>
+        <li><a href="#">Research</a></li>
+        <li><a href="#">Campus Life</a></li>
+        <li><a href="#">Alumni</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="#">Plot 7, Tech Park Road</a></li>
+        <li><a href="#">Bhubaneswar, Odisha 751024</a></li>
+        <li><a href="tel:+918144933406">+91 8144933406</a></li>
+        <li><a href="mailto:admissions@laksha.edu.in">admissions@laksha.edu.in</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Lakshya Institute of Technology. All rights reserved.</p>
+    <div class="social-icons">
+      <a href="#" class="soc"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="soc"><i class="fab fa-linkedin"></i></a>
+      <a href="#" class="soc"><i class="fab fa-youtube"></i></a>
+      <a href="#" class="soc"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll progress bar
+  window.addEventListener('scroll', () => {
+    const el = document.getElementById('progress-bar');
+    const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    el.style.width = pct + '%';
+  });
+
+  // Marquee content
+  const track = document.getElementById('marqueeTrack');
+  const items = ['AI & Machine Learning', 'Robotics Engineering', 'Digital Business', 'Smart Campus', 'IIT Faculty', '98% Placements', 'Google · TCS · Microsoft', 'NAAC A+ Accredited', 'ISO 9001 Certified', 'Scholarship Programs'];
+  const doubled = [...items, ...items];
+  track.innerHTML = doubled.map(t => `<span class="marquee-item">${t} <span class="marquee-dot">◆</span></span>`).join('');
+
+  // Simple reveal on scroll
+  const reveals = document.querySelectorAll('[data-reveal]');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
+
+  // Toggle mobile menu
+  function toggleMenu() {
+    const nl = document.querySelector('.nav-links');
+    if (nl.style.display === 'flex') {
+      nl.style.display = 'none';
+    } else {
+      nl.style.cssText = 'display:flex; flex-direction:column; position:fixed; top:72px; left:0; width:100%; background:rgba(249,247,242,0.97); backdrop-filter:blur(14px); padding:24px 5%; gap:20px; border-bottom:1px solid rgba(0,0,0,0.08); z-index:999;';
+    }
+  }
+
+  function handleFormSubmit() {
+  // --- Collect form field values ---
+  const name    = document.querySelector('#name')?.value    || '';
+  const email   = document.querySelector('#email')?.value   || '';
+  const message = document.querySelector('#message')?.value || '';
+
+  // --- Build the WhatsApp message ---
+  const text = `Hello! I just submitted an application.\n\nName: ${name}\nEmail: ${email}\nMessage: ${message}`;
+
+  // --- Your WhatsApp number (international format, no + or spaces) ---
+  const phone = '918144933406'; // Replace with your number e.g. 91XXXXXXXXXX for India
+
+  // --- Open WhatsApp ---
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank');
+
+  // --- Button feedback ---
+  const btn = document.querySelector('.submit-btn');
+  btn.textContent = '✓ Redirecting to WhatsApp...';
+  btn.style.background = '#25D366'; // WhatsApp green
+  setTimeout(() => {
+    btn.textContent = 'Submit Application →';
+    btn.style.background = '';
+  }, 4000);
+}
+</script>
+</body>
+</html>
